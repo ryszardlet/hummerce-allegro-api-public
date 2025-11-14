@@ -316,7 +316,7 @@ This library is used to communicate with the Allegro API. Please refer to [Alleg
 
 ## Authors
 
-- Ryszard Łęt - [ryszard@best.net.pl](mailto:ryszard@best.net.pl)
+- Ryszard Łęt - [ryszard.let@gmail.com](mailto:ryszard.let@gmail.com)
 
 ## Project Links
 
