@@ -1,0 +1,267 @@
+buildscript {
+	repositories {
+		mavenLocal()
+		maven {
+			url "http://repo.best.net.pl:8081/content/groups/public"
+			allowInsecureProtocol = true
+		}
+		mavenCentral()
+	}
+	dependencies {
+		classpath "org.openapitools:openapi-generator-gradle-plugin:6.6.0"
+	}
+}
+plugins {
+	// Apply the groovy plugin to also add support for Groovy (needed for Spock)
+	id 'groovy'
+
+	// Apply the application plugin to add support for building a CLI application in Java.
+	id 'application'
+	id 'java'
+	id 'org.openapi.generator' version '6.6.0'
+	id 'maven-publish'
+}
+
+description = 'Extreme Commerce - module - allegroApi'
+group = "com.hummerce"
+version = "0.0.17"
+
+ext {
+	springVersion = "5.3.23"
+	generatedCodeDir = projectDir.absolutePath + '/build/generated/src/main/java'
+	feign_version = "13.1"
+	feign_form_version = "3.8.0"
+}
+
+def nexusUserName = project.hasProperty('nexus.userName') ? getProperty('nexus.userName') : 'none'
+def nexusPassword = project.hasProperty('nexus.password') ? getProperty('nexus.password') : 'none'
+
+repositories {
+	mavenLocal()
+	maven {
+		url "http://repo.best.net.pl:8081/content/groups/public"
+		allowInsecureProtocol = true
+	}
+	maven {
+		url "http://repo.best.net.pl:8081/content/groups/public-snapshots"
+		allowInsecureProtocol = true
+	}
+}
+
+task sourcesJar(type: Jar, dependsOn:classes) {
+	archiveClassifier.set('sources')
+	from sourceSets.main.allSource
+}
+
+publishing {
+	publications {
+		mavenJava(MavenPublication) {
+			artifact jar
+			artifact tasks.sourcesJar
+			versionMapping {
+				usage('java-api') {
+					fromResolutionOf('runtimeClasspath')
+				}
+				usage('java-runtime') {
+					fromResolutionResult()
+				}
+			}
+			pom {
+				name = 'AllegroApi library'
+				description = 'This library is used to communicate with Allegro API'
+				url = 'https://pm.best.net.pl/projects/extreme_commerce/wiki/AllegroApi'
+				developers {
+					developer {
+						id = 'ryszard'
+						name = 'Ryszard Let'
+						email = 'ryszard@best.net.pl'
+					}
+				}
+			}
+		}
+	}
+	repositories {
+		mavenLocal()
+		maven {
+			allowInsecureProtocol = true
+			name = 'bestNet'
+			url = version.endsWith('SNAPSHOT') ?
+					"http://repo.best.net.pl:8081/content/repositories/snapshots" :
+					"http://repo.best.net.pl:8081/content/repositories/releases"
+			credentials {
+				username = "${nexusUserName}"
+				password = "${nexusPassword}"
+			}
+		}
+	}
+}
+
+javadoc {
+	if(JavaVersion.current().isJava9Compatible()) {
+		options.addBooleanOption('html5', true)
+	}
+}
+
+dependencies {
+	// This dependency is used by the application.
+	implementation "org.springframework:spring-core:${springVersion}"
+	implementation "org.springframework:spring-context:${springVersion}"
+	implementation "org.springframework:spring-beans:${springVersion}"
+	implementation "org.springframework:spring-web:${springVersion}"
+	implementation "com.google.code.gson:gson:2.8.8"
+	implementation "org.apache.commons:commons-lang3:3.14.0"
+	implementation "org.yaml:snakeyaml:1.30"  // Dodana zależność do SnakeYAML
+	implementation "javax.validation:validation-api:2.0.1.Final"  // Dodana zależność do javax.validation
+    implementation 'io.swagger.parser.v3:swagger-parser:2.1.9'
+
+
+	//implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.13.0"
+	implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.13.0'
+	implementation "org.openapitools:jackson-databind-nullable:0.2.6"
+	/*
+  implementation "io.github.openfeign:feign-core:$feign_version"
+  implementation "io.github.openfeign:feign-jackson:$feign_version"
+  implementation "io.github.openfeign:feign-slf4j:$feign_version"
+  implementation "io.github.openfeign.form:feign-form:$feign_form_version"
+  implementation "io.github.openfeign:feign-okhttp:$feign_version"
+  implementation "io.github.openfeign:feign-gson:$feign_version"
+
+  implementation 'com.github.scribejava:scribejava-apis:8.3.3'
+
+   */
+	implementation libs.guava
+}
+
+task compareApiSpec(type: JavaExec) {
+    group = "Verification"
+    description = "Compares the hand-written SaleProductOffer model with the Swagger API specification."
+    mainClass = 'com.hummerce.modules.allegroApi.utils.CompareApiChanges'
+    classpath = sourceSets.main.runtimeClasspath
+    dependsOn classes
+}
+
+// Ensure comparator runs as part of the verification phase
+tasks.named('check') { dependsOn 'compareApiSpec' }
+
+
+testing {
+	suites {
+		// Configure the built-in test suite
+		test {
+			// Use Spock test framework
+			useSpock('2.2-groovy-3.0')
+		}
+	}
+}
+
+// Apply a specific Java toolchain to ease working on different environments.
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(8)
+	}
+}
+
+application {
+	// Define the main class for the application.
+	mainClass = 'com.hummerce.modules.allegroApi.App'
+}
+
+openApiGenerate {
+	generatorName = "java"
+	inputSpec = "$projectDir/src/main/resources/swagger.yaml".toString()
+	outputDir = projectDir.absolutePath + '/build/generated/source'.toString()
+	apiPackage = "com.hummerce.modules.allegroApi"
+	invokerPackage = "com.hummerce.modules.allegroApi.invoker"
+	modelPackage = "com.hummerce.modules.allegroApi.model"
+	configOptions = [
+			dateLibrary: "java8",
+			library    : "resttemplate" //feign
+	]
+	/*
+	generatorName = "java"
+	inputSpec = "$projectDir/src/main/resources/swagger.yaml".toString()
+	outputDir = "$buildDir/generated".toString()
+	apiPackage = "eu.ec.modules.allegroApi"
+	invokerPackage = "eu.ec.modules.allegroApi.invoker"
+	modelPackage = "eu.ec.modules.allegroApi.model"
+	configOptions = [
+			dateLibrary: "java8",
+			library: "resttemplate",
+			useTags: "true",
+			hideGenerationTimestamp: "true"
+	]
+	 */
+}
+
+task generateApi {
+	dependsOn 'openApiGenerate'
+	doLast {
+		println 'API client generated successfully.'
+	}
+}
+
+//eclipseClasspath.dependsOn generateApi
+compileJava.dependsOn generateApi
+
+sourceSets.main.java.srcDirs += (projectDir.absolutePath + '/build/generated/source/src/main/java')
+
+task install {
+	dependsOn publishToMavenLocal
+}
+
+jar {
+	from sourceSets.main.output  // Ten wiersz dodaje wszystkie skompilowane klasy
+
+	manifest {
+		attributes('Main-Class': 'eu.ec.modules.allegroApi.App')
+	}
+
+	dependsOn generateApi, compileJava
+	/*
+	   //from sourceSets.main.output
+
+	   // Dodaje skompilowane klasy wygenerowane przez OpenAPI Generator
+	   from("${buildDir}/classes/java/main") {
+		   into ''
+	   }
+
+	   // Ustawienie manifestu (jeśli potrzebujesz)
+	   manifest {
+		   attributes('Main-Class': 'eu.ec.modules.allegroApi.App')
+	   }
+
+	   // Zależność od innych zadań
+	   dependsOn generateApi, compileJava
+
+	 */
+}
+
+
+
+//task sourceJar(type: Jar) {
+//	dependsOn jar
+//	from sourceSets.main.allJava
+//	archiveClassifier.set('sources') // Używaj archiveClassifier zamiast classifier
+//}
+
+/*
+artifacts {
+	archives sourcesJar  // Rejestrowanie artefaktu źródeł
+}
+
+publish.dependsOn sourcesJar
+ */
+
+task downloadSwagger {
+    group = 'API Documentation'
+    description = 'Downloads the latest Allegro Swagger specification'
+
+    doLast {
+        def swaggerFile = file("$projectDir/src/main/resources/swagger.yaml")
+        def swaggerUrl = new URL("https://developer.allegro.pl/swagger.yaml")
+
+        println "Downloading Allegro Swagger specification from $swaggerUrl"
+        swaggerFile.text = swaggerUrl.text
+        println "Swagger specification saved to $swaggerFile"
+    }
+}

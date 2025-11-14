@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hummerce.modules.allegroApi.offer.model.SaleProductOfferRequestSpec" tests="2" skipped="0" failures="0" errors="0" timestamp="2025-09-16T08:14:42" hostname="ryszard-Lenovo-Y50-70" time="0.377">
+  <properties/>
+  <testcase name="should have all required fields from JSON" classname="com.hummerce.modules.allegroApi.offer.model.SaleProductOfferRequestSpec" time="0.054"/>
+  <testcase name="should not have all fields from JSON file defined" classname="com.hummerce.modules.allegroApi.offer.model.SaleProductOfferRequestSpec" time="0.322"/>
+  <system-out><![CDATA[Brak pola w klasie Parameter: name2
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

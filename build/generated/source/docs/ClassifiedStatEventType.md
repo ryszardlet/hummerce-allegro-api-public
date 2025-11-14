@@ -1,0 +1,19 @@
+
+
+# ClassifiedStatEventType
+
+## Enum
+
+
+* `SHOWED_PHONE_NUMBER` (value: `"SHOWED_PHONE_NUMBER"`)
+
+* `ASKED_QUESTION` (value: `"ASKED_QUESTION"`)
+
+* `CLICKED_ASK_QUESTION` (value: `"CLICKED_ASK_QUESTION"`)
+
+* `ADDED_TO_FAVOURITES` (value: `"ADDED_TO_FAVOURITES"`)
+
+* `REMOVED_FROM_FAVOURITES` (value: `"REMOVED_FROM_FAVOURITES"`)
+
+
+

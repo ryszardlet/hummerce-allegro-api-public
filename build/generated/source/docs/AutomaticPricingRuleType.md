@@ -1,0 +1,17 @@
+
+
+# AutomaticPricingRuleType
+
+## Enum
+
+
+* `EXCHANGE_RATE` (value: `"EXCHANGE_RATE"`)
+
+* `FOLLOW_BY_ALLEGRO_MIN_PRICE` (value: `"FOLLOW_BY_ALLEGRO_MIN_PRICE"`)
+
+* `FOLLOW_BY_MARKET_MIN_PRICE` (value: `"FOLLOW_BY_MARKET_MIN_PRICE"`)
+
+* `FOLLOW_BY_TOP_OFFER_PRICE` (value: `"FOLLOW_BY_TOP_OFFER_PRICE"`)
+
+
+

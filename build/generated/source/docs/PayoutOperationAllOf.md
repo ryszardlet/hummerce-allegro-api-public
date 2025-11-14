@@ -1,0 +1,14 @@
+
+
+# PayoutOperationAllOf
+
+
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+|**type** | **String** |  |  [optional] |
+|**payout** | [**Payout**](Payout.md) |  |  [optional] |
+
+
+

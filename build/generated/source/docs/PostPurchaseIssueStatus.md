@@ -1,0 +1,21 @@
+
+
+# PostPurchaseIssueStatus
+
+## Enum
+
+
+* `DISPUTE_CLOSED` (value: `"DISPUTE_CLOSED"`)
+
+* `DISPUTE_ONGOING` (value: `"DISPUTE_ONGOING"`)
+
+* `DISPUTE_UNRESOLVED` (value: `"DISPUTE_UNRESOLVED"`)
+
+* `CLAIM_SUBMITTED` (value: `"CLAIM_SUBMITTED"`)
+
+* `CLAIM_ACCEPTED` (value: `"CLAIM_ACCEPTED"`)
+
+* `CLAIM_REJECTED` (value: `"CLAIM_REJECTED"`)
+
+
+

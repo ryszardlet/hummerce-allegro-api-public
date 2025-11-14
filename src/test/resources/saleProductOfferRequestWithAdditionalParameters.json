@@ -1,0 +1,206 @@
+{
+  "productSet": [
+	{
+	  "product": {
+		"name": "iPhone 5s",
+		"category": {
+		  "id": "257931"
+		},
+		"id": "c9e39cae-9cb6-11e9-a2a3-2a2ae2dbcce4",
+		"idType": "GTIN",
+		"parameters": [
+		  {
+			"id": "string",
+			"name": "string",
+			"name2": "other name",
+			"rangeValue": {
+			  "from": "string",
+			  "to": "string"
+			},
+			"values": [
+			  "string"
+			],
+			"valuesIds": [
+			  "string"
+			]
+		  }
+		],
+		"images": [
+		  "string"
+		]
+	  },
+	  "quantity": {
+		"value": 1
+	  },
+	  "responsiblePerson": {
+		"id": "string",
+		"name": "string"
+	  }
+	}
+  ],
+  "b2b": {
+	"buyableOnlyByBusiness": false
+  },
+  "attachments": [
+	{
+	  "id": "string"
+	}
+  ],
+  "fundraisingCampaign": {
+	"id": "string",
+	"name": "string"
+  },
+  "additionalServices": {
+	"id": "string",
+	"name": "string"
+  },
+  "stock": {
+	"available": 99,
+	"unit": "UNIT"
+  },
+  "delivery": {
+	"handlingTime": "PT24H",
+	"shippingRates": null,
+	"additionalInfo": "string",
+	"shipmentDate": "2019-08-24T14:15:22Z"
+  },
+  "publication": {
+	"duration": "PT24H",
+	"endingAt": "2031-01-04T11:01:59Z",
+	"startingAt": "2031-01-04T11:01:59Z",
+	"status": "INACTIVE",
+	"endedBy": "USER",
+	"republish": false,
+	"marketplaces": {}
+  },
+  "additionalMarketplaces": {
+	"allegro-cz": {
+	  "sellingMode": {
+		"price": {
+		  "amount": "233.01",
+		  "currency": "CZK"
+		}
+	  }
+	},
+	"allegro-sk": {
+	  "sellingMode": {
+		"price": {
+		  "amount": "23.02",
+		  "currency": "EUR"
+		}
+	  }
+	}
+  },
+  "compatibilityList": {
+	"items": [
+	  {
+		"type": "TEXT",
+		"text": "CITROËN C6 (TD_) 2005/09-2011/12 2.7 HDi 204KM/150kW"
+	  }
+	]
+  },
+  "language": "pl-PL",
+  "category": {
+	"id": "257931"
+  },
+  "parameters": [
+	{
+	  "id": "string",
+	  "name": "string",
+	  "rangeValue": {
+		"from": "string",
+		"to": "string"
+	  },
+	  "values": [
+		"string"
+	  ],
+	  "valuesIds": [
+		"string"
+	  ]
+	}
+  ],
+  "afterSalesServices": {
+	"impliedWarranty": {
+	  "id": "09f0b4cc-7880-11e9-8f9e-2a86e4085a59",
+	  "name": "string"
+	},
+	"returnPolicy": {
+	  "id": "09f0b4cc-7880-11e9-8f9e-2a86e4085a59",
+	  "name": "string"
+	},
+	"warranty": {
+	  "id": "09f0b4cc-7880-11e9-8f9e-2a86e4085a59",
+	  "name": "string"
+	}
+  },
+  "sizeTable": {
+	"id": "string",
+	"name": "string"
+  },
+  "contact": {
+	"id": "string",
+	"name": "string"
+  },
+  "discounts": {
+	"wholesalePriceList": {
+	  "id": "string",
+	  "name": "string"
+	}
+  },
+  "name": "string",
+  "payments": {
+	"invoice": "VAT"
+  },
+  "sellingMode": {
+	"format": "BUY_NOW",
+	"price": {
+	  "amount": "123.45",
+	  "currency": "PLN"
+	},
+	"minimalPrice": {
+	  "amount": "123.45",
+	  "currency": "PLN"
+	},
+	"startingPrice": {
+	  "amount": "123.45",
+	  "currency": "PLN"
+	}
+  },
+  "location": {
+	"city": "string",
+	"countryCode": "PL",
+	"postCode": "00-999",
+	"province": "string"
+  },
+  "images": [
+	"string"
+  ],
+  "description": {
+	"sections": [
+	  {
+		"items": [
+		  {
+			"type": "string"
+		  }
+		]
+	  }
+	]
+  },
+  "external": {
+	"id": "AH-129834"
+  },
+  "taxSettings": {
+	"rates": [
+	  {
+		"rate": "23.00",
+		"countryCode": "PL"
+	  }
+	],
+	"subject": "GOODS",
+	"exemption": "MONEY_EQUIVALENT"
+  },
+  "messageToSellerSettings": {
+	"mode": "OPTIONAL",
+	"hint": "string"
+  }
+}

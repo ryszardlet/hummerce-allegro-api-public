@@ -1,0 +1,23 @@
+
+
+# OrderEventType
+
+## Enum
+
+
+* `BOUGHT` (value: `"BOUGHT"`)
+
+* `FILLED_IN` (value: `"FILLED_IN"`)
+
+* `READY_FOR_PROCESSING` (value: `"READY_FOR_PROCESSING"`)
+
+* `BUYER_CANCELLED` (value: `"BUYER_CANCELLED"`)
+
+* `FULFILLMENT_STATUS_CHANGED` (value: `"FULFILLMENT_STATUS_CHANGED"`)
+
+* `BUYER_MODIFIED` (value: `"BUYER_MODIFIED"`)
+
+* `AUTO_CANCELLED` (value: `"AUTO_CANCELLED"`)
+
+
+
